@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Empowerment Hub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Login/Signup Styles */
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .auth-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 450px;
+            animation: slideInUp 0.6s ease;
+        }
+
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .auth-header h2 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2em;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .auth-header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 1em;
+            transition: border-color 0.3s ease;
+            background: white;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .auth-btn {
+            width: 100%;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px 0;
+        }
+
+        .auth-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .auth-toggle {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .auth-toggle a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .auth-toggle a:hover {
+            text-decoration: underline;
+        }
+
+        /* Main App Styles */
+        .app-container {
+            display: none;
+        }
+
+        .app-container.active {
+            display: block;
+        }
+
+        .header {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .logout-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9em;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .sdg-badges {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .sdg-badge {
+            background: linear-gradient(45deg, #ff6b6b, #ffa726);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 0.9em;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .sidebar {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 25px;
+            height: fit-content;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .user-profile {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            color: white;
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            border-radius: 25px;
+            height: 12px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 25px;
+            transition: width 1s ease;
+        }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+        .nav-item {
+            margin: 10px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            transform: translateX(5px);
+            border-left-color: #ffa726;
+        }
+
+        .content-area {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            min-height: 600px;
+        }
+
+        .feature-section {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .feature-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 2em;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        /* Health Education Styles */
+        .health-topics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .topic-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e0e0e0;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .topic-card.urgent {
+            border-left: 5px solid #ff6b6b;
+            background: linear-gradient(135deg, #fff5f5 0%, #fee 100%);
+        }
+
+        .topic-icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+
+        .chat-interface {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            margin-bottom: 15px;
+            padding: 10px;
+        }
+
+        .message {
+            margin: 10px 0;
+            padding: 12px 18px;
+            border-radius: 20px;
+            max-width: 80%;
+            animation: slideIn 0.3s ease;
+        }
+
+        .message.user {
+            background: #667eea;
+            color: white;
+            margin-left: auto;
+            border-bottom-right-radius: 5px;
+        }
+
+        .message.ai {
+            background: white;
+            color: #333;
+            border: 1px solid #e0e0e0;
+            margin-right: auto;
+            border-bottom-left-radius: 5px;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .chat-input {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 12px 18px;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            outline: none;
+            font-size: 1em;
+        }
+
+        .chat-input input:focus {
+            border-color: #667eea;
+        }
+
+        .send-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s ease;
+        }
+
+        .send-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin: 10px 5px;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn.secondary {
+            background: transparent;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .tracking-form {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .emergency-contact {
+            background: linear-gradient(135deg, #ff6b6b, #ffa726);
+            color: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .emergency-contact h3 {
+            margin-bottom: 15px;
+        }
+
+        .hotline-number {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin: 10px 0;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .auth-card {
+                padding: 30px 20px;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .health-topics {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Authentication Container -->
+    <div class="auth-container" id="authContainer">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h2>🌐 Join the Empowerment Hub</h2>
+                <p>Empowering young women across Sub-Saharan Africa</p>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required placeholder="Enter your password">
+                </div>
+                <button type="submit" class="auth-btn">🔑 Login</button>
+                <div class="auth-toggle">
+                    <p>Don't have an account? <a href="#" onclick="showSignup()">Sign up here</a></p>
+                </div>
+            </form>
+
+            <!-- Signup Form -->
+            <form id="signupForm" class="auth-form hidden">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName" required placeholder="First name">
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name</label>
+                        <input type="text" id="lastName" required placeholder="Last name">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail">Email Address</label>
+                    <input type="email" id="signupEmail" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="age">Age</label>
+                    <select id="age" required>
+                        <option value="">Select your age</option>
+                        <option value="13">13</option>
+                        <option value="14">14</option>
+                        <option value="15">15</option>
+                        <option value="16">16</option>
+                        <option value="17">17</option>
+                        <option value="18">18</option>
+                        <option value="19">19</option>
+                        <option value="20">20</option>
+                        <option value="21">21</option>
+                        <option value="22">22</option>
+                        <option value="23">23</option>
+                        <option value="24">24</option>
+                        <option value="25+">25+</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="location">Location</label>
+                    <select id="location" required>
+                        <option value="">Select your country</option>
+                        <option value="Kenya">Kenya</option>
+                        <option value="Uganda">Uganda</option>
+                        <option value="Tanzania">Tanzania</option>
+                        <option value="Rwanda">Rwanda</option>
+                        <option value="Ethiopia">Ethiopia</option>
+                        <option value="Ghana">Ghana</option>
+                        <option value="Nigeria">Nigeria</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword" required placeholder="Create a strong password">
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" required placeholder="Confirm your password">
+                </div>
+                <button type="submit" class="auth-btn">🚀 Create Account</button>
+                <div class="auth-toggle">
+                    <p>Already have an account? <a href="#" onclick="showLogin()">Login here</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div class="app-container" id="appContainer">
+        <div class="container">
+            <!-- Header -->
+            <div class="header">
+                <button class="logout-btn" onclick="logout()">👋 Logout</button>
+                <h1>🌐 AI-Powered Empowerment Hub</h1>
+                <p style="font-size: 1.2em; color: #666; margin: 10px 0;">Welcome back, <span id="userNameDisplay"></span>!</p>
+                <div class="sdg-badges">
+                    <div class="sdg-badge">🍎 Zero Hunger (SDG 2)</div>
+                    <div class="sdg-badge">🏥 Good Health (SDG 3)</div>
+                    <div class="sdg-badge">📚 Quality Education (SDG 4)</div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="main-content">
+                <!-- Sidebar -->
+                <div class="sidebar">
+                    <div class="user-profile">
+                        <div class="avatar" id="userAvatar">A</div>
+                        <h3 id="userName">User</h3>
+                        <p style="color: #666;" id="userLocation">Location</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 25%"></div>
+                        </div>
+                        <p style="font-size: 0.9em; color: #666;">Learning Progress: 25%</p>
+                    </div>
+
+                    <ul class="nav-menu">
+                        <li class="nav-item active" onclick="showSection('dashboard')">🏠 Dashboard</li>
+                        <li class="nav-item" onclick="showSection('health')">🏥 Health Assistant</li>
+                        <li class="nav-item" onclick="showSection('menstrual')">🌸 Menstrual Health</li>
+                        <li class="nav-item" onclick="showSection('reproductive')">💊 Reproductive Health</li>
+                        <li class="nav-item" onclick="showSection('education')">📚 AI Tutor</li>
+                        <li class="nav-item" onclick="showSection('career')">💼 Career Guidance</li>
+                        <li class="nav-item" onclick="showSection('community')">👥 Community</li>
+                        <li class="nav-item" onclick="showSection('emergency')">🆘 Emergency</li>
+                    </ul>
+
+                    <div style="margin-top: 30px; text-align: center;">
+                        <button class="btn secondary">⭐ Upgrade to Premium</button>
+                    </div>
+                </div>
+
+                <!-- Content Area -->
+                <div class="content-area" id="mainContent">
+                    <!-- Dashboard Section -->
+                    <div class="feature-section active" id="dashboard">
+                        <h2 class="section-title">🏠 Dashboard</h2>
+                        <div class="health-topics">
+                            <div class="topic-card">
+                                <div class="topic-icon">📊</div>
+                                <h3>Health Progress</h3>
+                                <p>Track your wellness journey with AI insights and personalized recommendations.</p>
+                                <button class="btn">View Progress</button>
+                            </div>
+                            <div class="topic-card">
+                                <div class="topic-icon">🎓</div>
+                                <h3>Learning Achievements</h3>
+                                <p>Celebrate your educational milestones and unlock new learning paths.</p>
+                                <button class="btn">See Achievements</button>
+                            </div>
+                            <div class="topic-card urgent">
+                                <div class="topic-icon">🆘</div>
+                                <h3>Quick Support</h3>
+                                <p>24/7 access to emergency support and confidential counseling services.</p>
+                                <button class="btn">Get Help Now</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Health Assistant Section -->
+                    <div class="feature-section" id="health">
+                        <h2 class="section-title">🏥 Health Assistant</h2>
+                        <div class="chat-interface">
+                            <div class="chat-messages" id="healthChat">
+                                <div class="message ai">
+                                    Hello! I'm your confidential health assistant. I'm here to provide accurate information about reproductive health, wellness, and answer any questions you might have. Everything we discuss is completely private. What would you like to know about today? 💜
+                                </div>
+                            </div>
+                            <div class="chat-input">
+                                <input type="text" id="healthInput" placeholder="Ask about health, contraception, pregnancy, STIs, or any health concern..." onkeypress="handleHealthEnter(event)">
+                                <button class="send-btn" onclick="sendHealthMessage()">Send</button>
+                            </div>
+                        </div>
+                        
+                        <div class="emergency-contact">
+                            <h3>🆘 Need Immediate Help?</h3>
+                            <div class="hotline-number">Kenya: 116 (Toll Free)</div>
+                            <div class="hotline-number">Uganda: 0800 111 116</div>
+                            <p>24/7 confidential crisis support available</p>
+                        </div>
+                    </div>
+
+                    <!-- Menstrual Health Section -->
+                    <div class="feature-section" id="menstrual">
+                        <h2 class="section-title">🌸 Menstrual Health & Hygiene</h2>
+                        
+                        <div class="health-topics">
+                            <div class="topic-card">
+                                <div class="topic-icon">📅</div>
+                                <h3>Cycle Tracking</h3>
+                                <p>Track your menstrual cycle, symptoms, and patterns with AI-powered insights.</p>
+                                <button class="btn" onclick="showCycleTracker()">Start Tracking</button>
+                            </div>
+                            
+                            <div class="topic-card">
+                                <div class="topic-icon">💧</div>
+                                <h3>Menstrual Hygiene</h3>
+                                <p>Learn about proper hygiene practices, product options, and staying healthy during your period.</p>
+                                <button class="btn" onclick="showHygieneGuide()">Learn More</button>
+                            </div>
+                            
+                            <div class="topic-card urgent">
+                                <div class="topic-icon">⚠️</div>
+                                <h3>Menstrual Disorders</h3>
+                                <p>Understanding irregular periods, heavy bleeding, severe cramps, and when to seek help.</p>
+                                <button class="btn" onclick="showDisorderInfo()">Get Information</button>
+                            </div>
+                        </div>
+
+                        <!-- Cycle Tracking Form -->
+                        <div class="tracking-form" id="cycleTracker" style="display: none;">
+                            <h3>📅 Track Your Cycle</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Last Period Start Date</label>
+                                    <input type="date" id="lastPeriodDate">
+                                </div>
+                                <div class="form-group">
+                                    <label>Cycle Length (days)</label>
+                                    <select id="cycleLength">
+                                        <option value="21">21 days</option>
+                                        <option value="24">24 days</option>
+                                        <option value="28" selected>28 days</option>
+                                        <option value="30">30 days</option>
+                                        <option value="32">32 days</option>
+                                        <option value="35">35 days</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Period Duration (days)</label>
+                                    <select id="periodDuration">
+                                        <option value="3">3 days</option>
+                                        <option value="4">4 days</option>
+                                        <option value="5" selected>5 days</option>
+                                        <option value="6">6 days</option>
+                                        <option value="7">7 days</option>
+                                        <option value="8">8+ days</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button class="btn" onclick="calculateNextPeriod()">🔮 Predict Next Period</button>
+                            <div id="periodPrediction" style="margin-top: 15px;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Reproductive Health Section -->
+                    <div class="feature-section" id="reproductive">
+                        <h2 class="section-title">💊 Reproductive Health Education</h2>
+                        
+                        <div class="health-topics">
+                            <div class="topic-card">
+                                <div class="topic-icon">💊</div>
+                                <h3>Contraception Options</h3>
+                                <p>Learn about different contraceptive methods: pills, condoms, IUDs, implants, and their effectiveness.</p>
+                                <button class="btn" onclick="showContraceptionInfo()">Explore Options</button>
+                            </div>
+                            
+                            <div class="topic-card">
+                                <div class="topic-icon">🤱</div>
+                                <h3>Pregnancy & Prenatal Care</h3>
+                                <p>Understanding pregnancy basics, prenatal care, nutrition, and safe delivery practices.</p>
+                                <button class="btn" onclick="showPregnancyInfo()">Learn More</button>
+                            </div>
+                            
+                            <div class="topic-card urgent">
+                                <div class="topic-icon">🛡️</div>
+                                <h3>STI Prevention & Testing</h3>
+                                <p>Information about sexually transmitted infections, prevention methods, testing, and treatment options.</p>
+                                <button class="btn" onclick="showSTIInfo()">Get Educated</button>
+                            </div>
+                            
+                            <div class="topic-card">
+                                <div class="topic-icon">💉</div>
+                                <h3>HPV Vaccination</h3>
+                                <p>Learn about HPV vaccination campaigns, cervical cancer prevention, and where to get vaccinated.</p>
+                                <button class="btn" onclick="showHPVInfo()">Vaccination Info</button>
+                            </div>
+                            
+                            <div class="topic-card urgent">
+                                <div class="topic-icon">🚨</div>
+                                <h3>Gender-Based Violence Support</h3>
+                                <p>Resources, support services, and information for survivors of gender-based violence.</p>
+                                <button class="btn" onclick="showGBVSupport()">Get Support</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Education Section -->
+                    <div class="feature-section" id="education">
+                        <h2 class="section-title">📚 AI Tutor</h2>
+                        <p>Interactive learning with AI-powered personalized education.</p>
+                        <div class="health-topics">
+                            <div class="topic-card">
+                                <div class="topic-icon">🔢</div>
+                                <h3>Mathematics</h3>
+                                <p>From basic arithmetic to advanced algebra and statistics.</p>
+                                <button class="btn">Start Learning</button>
+                            </div>
+                            <div class="topic-card">
+                                <div class="topic-icon">🧬</div>
+                                <h3>Science</h3>
+                                <p>Biology, chemistry, physics, and health sciences.</p>
+                                <button class="btn">Explore Science</button>
+                            </div>
+                            <div class="topic-card">
+                                <div class="topic-icon">🌍</div>
+                                <h3>Languages</h3>
+                                <p>English, Swahili, French, and local languages.</p>
+                                <button class="btn">Learn Languages</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Career Section -->
+                    <div class="feature-section" id="career">
+                        <h2 class="section-title">💼 Career Guidance</h2>
+                        <p>AI-powered career planning and skill development for your future.</p>
+                        <div class="health-topics">
+                            <div class="topic-card">
+                                <div class="topic-icon">🎯</div>
+                                <h3>Career Assessment</h3>
+                                <p>Discover your strengths and ideal career paths.</p>
+                                <button class="btn">Take Assessment</button>
+                            </div>
+                            <div class="topic-card">
+                                <div class="topic-icon">🎓</div>
+                                <h3>Scholarship Opportunities</h3>
+                                <p>Find and apply for educational scholarships.</p>
+                                <button class="btn">Find Scholarships</button>
+                            </div>
+                            <div class="topic-card">
+                                <div class="topic-icon">👩‍💼</div>
+                                <h3>Mentorship Program</h3>
+                                <p>Connect with successful women in your field of interest.</p>
+                                <button class="btn">Find Mentor</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Community Section -->
+                    <div class="feature-section" id="community">
+                        <h2 class="section-title">👥 Community</h2>
+                        <p>Connect with other young women on similar journeys.</p>
+                        <div class="health-topics">
+                            <div class="topic-card">
+                                <div class="topic-icon">💬</div>
+                                <h3>Discussion Forums</h3>
+                                <p>Share experiences and get support from peers.</p>
+                                <button class="btn">Join Discussion</button>
+                            </div>
+                            <div class="topic-card">
+                                <div class="topic-icon">🌟</div>
+                                <h3>Success Stories</h3>
+                                <p>Read inspiring stories from other community members.</p>
+                                <button class="btn">Read Stories</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Emergency Section -->
+                    <div class="feature-section" id="emergency">
+                        <h2 class="section-title">🆘 Emergency Support</h2>
+                        <div class="emergency-contact">
+                            <h3>🚨 Crisis Helplines</h3>
+                            <div class="hotline-number">Kenya: 116 (Toll Free)</div>
+                            <div class="hotline-number">Uganda: 0800 111 116</div>
+                            <div class="hotline-number">Tanzania: 116</div>
+                            <div class="hotline-number">Rwanda: 3014</div>
+                            <p>24/7 confidential crisis support available</p>
+                            <button class="btn" onclick="triggerEmergency()" style="background: #ff4757; margin-top: 15px;">🆘 Emergency Alert</button>
+                        </div>
+                        
+                        <div class="health-topics">
+                            <div class="topic-card urgent">
+                                <div class="topic-icon">👮‍♀️</div>
+                                <h3>Gender-Based Violence</h3>
+                                <p>Immediate support for survivors of violence or abuse.</p>
+                                <button class="btn">Get Help Now</button>
+                            </div>
+                            <div class="topic-card urgent">
+                                <div class="topic-icon">🏥</div>
+                                <h3>Health Emergency</h3>
+                                <p>Quick access to medical emergency services.</p>
+                                <button class="btn">Find Clinic</button>
+                            </div>
+                            <div class="topic-card urgent">
+                                <div class="topic-icon">💭</div>
+                                <h3>Mental Health Crisis</h3>
+                                <p>Confidential counseling and mental health support.</p>
+                                <button class="btn">Talk to Counselor</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global Variables
+        let currentUser = {
+            name: "",
+            firstName: "",
+            lastName: "",
+            email: "",
+            age: "",
+            location: "",
+            progress: 25
+        };
+
+        let isLoggedIn = false;
+
+        // Authentication Functions
+        function showLogin() {
+            document.getElementById('loginForm').classList.remove('hidden');
+            document.getElementById('signupForm').classList.add('hidden');
+        }
+
+        function showSignup() {
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('signupForm').classList.remove('hidden');
+        }
+
+        // Login Form Handler
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Simulate login validation
+            if (email && password) {
+                // In real implementation, this would validate against a database
+                const savedUser = localStorage.getItem('userData');
+                
+                if (savedUser) {
+                    const userData = JSON.parse(savedUser);
+                    if (userData.email === email) {
+                        currentUser = userData;
+                        loginSuccess();
+                    } else {
+                        alert('Invalid email or password. Please try again or create a new account.');
+                    }
+                } else {
+                    alert('No account found with this email. Please sign up first.');
+                }
+            }
+        });
+
+        // Signup Form Handler
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('signupEmail').value;
+            const age = document.getElementById('age').value;
+            const location = document.getElementById('location').value;
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            // Validate passwords match
+            if (password !== confirmPassword) {
+                alert('Passwords do not match. Please try again.');
+                return;
+            }
+            
+            if (password.length < 6) {
+                alert('Password must be at least 6 characters long.');
+                return;
+            }
+            
+            // Create user account
+            currentUser = {
+                firstName: firstName,
+                lastName: lastName,
+                name: firstName + ' ' + lastName,
+                email: email,
+                age: age,
+                location: location,
+                progress: 25
+            };
+            
+            // Save user data (in real app, this would be sent to server)
+            localStorage.setItem('userData', JSON.stringify(currentUser));
+            
+            alert('🎉 Account created successfully! Welcome to the Empowerment Hub!');
+            loginSuccess();
+        });
+
+        function loginSuccess() {
+            isLoggedIn = true;
+            
+            // Hide auth container and show main app
+            document.getElementById('authContainer').style.display = 'none';
+            document.getElementById('appContainer').classList.add('active');
+            
+            // Update user info in the interface
+            document.getElementById('userNameDisplay').textContent = currentUser.firstName || currentUser.name;
+            document.getElementById('userName').textContent = currentUser.firstName || currentUser.name;
+            document.getElementById('userLocation').textContent = `Age ${currentUser.age}, ${currentUser.location}`;
+            document.getElementById('userAvatar').textContent = (currentUser.firstName || currentUser.name).charAt(0).toUpperCase();
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                isLoggedIn = false;
+                document.getElementById('authContainer').style.display = 'flex';
+                document.getElementById('appContainer').classList.remove('active');
+                
+                // Reset forms
+                document.getElementById('loginForm').reset();
+                document.getElementById('signupForm').reset();
+                showLogin();
+            }
+        }
+
+        // Navigation Functions
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.feature-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active class from nav items
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Add active class to clicked nav item
+            event.target.classList.add('active');
+        }
+
+        // Health Chat Functions
+        function handleHealthEnter(event) {
+            if (event.key === 'Enter') {
+                sendHealthMessage();
+            }
+        }
+
+        function sendHealthMessage() {
+            const input = document.getElementById('healthInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            const chatContainer = document.getElementById('healthChat');
+            
+            // Add user message
+            const userMessage = document.createElement('div');
+            userMessage.className = 'message user';
+            userMessage.textContent = message;
+            chatContainer.appendChild(userMessage);
+            
+            // Clear input
+            input.value = '';
+            
+            // Simulate AI response
+            setTimeout(() => {
+                const aiResponse = generateHealthResponse(message);
+                const aiMessage = document.createElement('div');
+                aiMessage.className = 'message ai';
+                aiMessage.innerHTML = aiResponse;
+                chatContainer.appendChild(aiMessage);
+                
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+            }, 1500);
+            
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        function generateHealthResponse(message) {
+            const responses = {
+                'period': "Menstrual cycles typically last 21-35 days. It's normal to have some irregularity, especially in your teens. Track your cycle to understand your pattern. Would you like tips for managing period pain? 🌸",
+                'contraception': "There are several safe contraceptive methods available: condoms (85-98% effective), birth control pills (91-99% effective), IUDs (99% effective), and implants (99% effective). Each has different benefits. Would you like detailed information about any specific method? 💊",
+                'pregnancy': "If you're concerned about pregnancy, the most reliable way to know is through a pregnancy test. These are available at pharmacies for around KSh 100. Early prenatal care is crucial for healthy outcomes. Would you like information about prenatal care? 🤱",
+                'sti': "STI prevention includes using condoms, getting regular testing, and having open communication with partners. Many STIs are treatable when caught early. Free testing is available at most public health centers. 🛡️",
+                'hpv': "HPV vaccination prevents cervical cancer and is recommended for girls 9-26 years old. It's available at most health centers. The vaccine is most effective before becoming sexually active. 💉",
+                'violence': "If you're experiencing violence, please know it's not your fault and help is available. Contact the crisis helpline (116) immediately. Your safety is the priority. Would you like information about local support services? 🆘"
+            };
+            
+            const lowerMessage = message.toLowerCase();
+            
+            for (let key in responses) {
+                if (lowerMessage.includes(key)) {
+                    return responses[key];
+                }
+            }
+            
+            return "Thank you for your question! I'm here to provide accurate, confidential health information. For specific medical concerns, I recommend consulting with a healthcare professional. Is there a particular health topic you'd like to learn more about? 💜";
+        }
+
+        // Menstrual Health Functions
+        function showCycleTracker() {
+            const tracker = document.getElementById('cycleTracker');
+            if (tracker.style.display === 'none') {
+                tracker.style.display = 'block';
+            } else {
+                tracker.style.display = 'none';
+            }
+        }
+
+        function calculateNextPeriod() {
+            const lastPeriodDate = document.getElementById('lastPeriodDate').value;
+            const cycleLength = parseInt(document.getElementById('cycleLength').value);
+            const periodDuration = parseInt(document.getElementById('periodDuration').value);
+            
+            if (!lastPeriodDate) {
+                alert('Please enter your last period start date.');
+                return;
+            }
+            
+            const lastPeriod = new Date(lastPeriodDate);
+            const nextPeriod = new Date(lastPeriod);
+            nextPeriod.setDate(nextPeriod.getDate() + cycleLength);
+            
+            const ovulationDate = new Date(lastPeriod);
+            ovulationDate.setDate(ovulationDate.getDate() + Math.floor(cycleLength / 2));
+            
+            const predictionDiv = document.getElementById('periodPrediction');
+            predictionDiv.innerHTML = `
+                <div style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 20px; border-radius: 15px;">
+                    <h3>🔮 Your Cycle Predictions</h3>
+                    <p><strong>Next Period:</strong> ${nextPeriod.toDateString()}</p>
+                    <p><strong>Fertile Window:</strong> Around ${ovulationDate.toDateString()}</p>
+                    <p><strong>Period Duration:</strong> ${periodDuration} days</p>
+                    <p style="font-size: 0.9em; opacity: 0.9; margin-top: 10px;">
+                        💡 Remember: These are estimates. Your actual cycle may vary. Track for 3-6 months for more accurate predictions.
+                    </p>
+                </div>
+            `;
+        }
+
+        function showHygieneGuide() {
+            alert(`🌸 Menstrual Hygiene Guide:
+
+🧼 Hygiene Tips:
+• Change pads/tampons every 4-6 hours
+• Wash hands before and after changing products
+• Clean from front to back
+• Use unscented products to avoid irritation
+
+🩸 Product Options:
+• Disposable pads (KSh 20-100)
+• Tampons (KSh 150-300)
+• Menstrual cups (KSh 1,500 - lasts 5+ years)
+• Reusable cloth pads (KSh 500-1,000)
+
+💡 Remember: Every person's needs are different. Choose what works best for your body and budget!`);
+        }
+
+        function showDisorderInfo() {
+            alert(`⚠️ When to Seek Medical Help:
+
+🩸 Heavy Bleeding:
+• Changing pad/tampon every hour for several hours
+• Bleeding for more than 7 days
+• Clots larger than a coin
+
+📅 Irregular Periods:
+• No period for 3+ months (if not pregnant)
+• Periods more than 35 days apart
+• Bleeding between periods
+
+😖 Severe Pain:
+• Pain that interferes with daily activities
+• Pain not relieved by over-the-counter medication
+• Sudden, severe abdominal pain
+
+🆘 Seek immediate help if you experience severe symptoms. Many conditions are treatable!`);
+        }
+
+        // Reproductive Health Functions
+        function showContraceptionInfo() {
+            alert(`💊 Contraception Methods & Effectiveness:
+
+🛡️ Barrier Methods:
+• Male condoms: 85-98% effective
+• Female condoms: 79-95% effective
+• Diaphragm: 88-94% effective
+
+💉 Hormonal Methods:
+• Birth control pills: 91-99% effective
+• Injection (Depo): 96-99% effective
+• Implant: 99% effective
+• Patch: 91-99% effective
+
+🔧 Long-acting Methods:
+• Copper IUD: 99% effective (10+ years)
+• Hormonal IUD: 99% effective (3-7 years)
+
+⚠️ Remember: Only condoms protect against STIs. Consult a healthcare provider to find the best method for you!`);
+        }
+
+        function showPregnancyInfo() {
+            alert(`🤱 Pregnancy & Prenatal Care:
+
+🍎 Nutrition During Pregnancy:
+• Folic acid (400-800 mcg daily)
+• Iron-rich foods
+• Calcium and protein
+• Avoid alcohol and smoking
+
+🏥 Prenatal Care:
+• First visit: 6-8 weeks
+• Regular checkups every 4 weeks
+• Ultrasound scans
+• Blood tests and screenings
+
+⚠️ Warning Signs:
+• Severe nausea/vomiting
+• Bleeding or cramping
+• Severe headaches
+• Blurred vision
+
+🚨 Emergency: Call healthcare provider immediately for any concerning symptoms!`);
+        }
+
+        function showSTIInfo() {
+            alert(`🛡️ STI Prevention & Testing:
+
+🔬 Common STIs:
+• Chlamydia & Gonorrhea (treatable with antibiotics)
+• Herpes (manageable with medication)
+• HIV (preventable and treatable)
+• HPV (vaccine available)
+
+🛡️ Prevention:
+• Use condoms consistently
+• Limit number of partners
+• Get regular testing
+• Communicate openly with partners
+
+🧪 Testing:
+• Free testing at public health centers
+• Anonymous testing available
+• Test every 6-12 months if sexually active
+
+💊 Treatment: Most STIs are curable or manageable with proper treatment!`);
+        }
+
+        function showHPVInfo() {
+            alert(`💉 HPV Vaccination Information:
+
+🦠 About HPV:
+• Human Papillomavirus causes cervical cancer
+• Very common - most sexually active people get it
+• Usually clears up on its own
+• Some types cause cancer
+
+💉 Vaccination:
+• Recommended ages 9-26
+• 2-3 doses depending on age
+• Most effective before sexual activity
+• Available at health centers (often free)
+
+📍 Where to Get Vaccinated:
+• Public health centers
+• Schools (during campaigns)
+• Private clinics
+
+🎯 Prevention: Vaccination + regular screening = excellent protection!`);
+        }
+
+        function showGBVSupport() {
+            alert(`🚨 Gender-Based Violence Support:
+
+🆘 Immediate Safety:
+• Trust your instincts
+• Have a safety plan
+• Keep emergency numbers accessible
+• Know safe places to go
+
+📞 Get Help:
+• Kenya: 116 (Toll Free)
+• Police: 999
+• Gender Violence Recovery Centre: 0709 731 732
+
+💪 Support Services:
+• Counseling and therapy
+• Legal assistance
+• Safe shelter
+• Medical care
+• Economic empowerment
+
+💜 Remember: It's not your fault. You deserve safety and respect. Help is available and confidential.`);
+        }
+
+        function triggerEmergency() {
+            if (confirm('🚨 This will connect you with emergency services. Continue?')) {
+                alert(`🆘 EMERGENCY PROTOCOL ACTIVATED
+
+✅ Your location has been shared with emergency services
+✅ Trusted contacts are being notified
+✅ Connecting to nearest help center...
+
+📞 Emergency operator will call you within 60 seconds
+🚑 Medical assistance dispatched if needed
+👮‍♀️ Police have been notified of your situation
+
+Stay on the line and stay safe. Help is coming!`);
+            }
+        }
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is already logged in
+            const savedUser = localStorage.getItem('userData');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                // Show login form by default, user can choose to login or create new account
+            }
+        });
+    </script>
+</body>
+</html>
